@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Srihith Papani — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0b0c10;
+    --bg2: #13141a;
+    --bg3: #1b1d27;
+    --accent: #7c6cfa;
+    --accent2: #3ecfb2;
+    --accent3: #f5a623;
+    --text: #e8e6f0;
+    --muted: #7a7892;
+    --border: rgba(255,255,255,0.07);
+    --card: rgba(22,23,32,0.7);
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --radius: 14px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 15px; line-height: 1.7; overflow-x: hidden; }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.35;
+  }
+
+  .blob { position: fixed; border-radius: 50%; filter: blur(90px); pointer-events: none; z-index: 0; opacity: 0.18; }
+  .blob-1 { width: 520px; height: 520px; background: var(--accent); top: -120px; left: -100px; }
+  .blob-2 { width: 400px; height: 400px; background: var(--accent2); bottom: 5%; right: -80px; }
+  .blob-3 { width: 300px; height: 300px; background: var(--accent3); top: 40%; left: 30%; opacity: 0.08; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem; height: 64px;
+    backdrop-filter: blur(18px);
+    background: rgba(11,12,16,0.75);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo { font-family: var(--font-head); font-size: 18px; font-weight: 800; letter-spacing: -0.5px; color: var(--text); text-decoration: none; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; letter-spacing: 0.03em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta { background: var(--accent); color: #fff; padding: 8px 18px; border-radius: 8px; font-size: 13px; text-decoration: none; font-weight: 500; transition: opacity 0.2s; }
+  .nav-cta:hover { opacity: 0.85; }
+
+  main { position: relative; z-index: 1; }
+  section { padding: 6rem 3rem; max-width: 1060px; margin: 0 auto; }
+
+  /* HERO */
+  #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 100px; }
+  .hero-eyebrow { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent2); font-weight: 500; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 10px; }
+  .hero-eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--accent2); }
+  h1 { font-family: var(--font-head); font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 800; line-height: 1.02; letter-spacing: -2px; color: var(--text); margin-bottom: 1.5rem; }
+  h1 .accent { color: var(--accent); }
+  h1 .accent2 { color: var(--accent2); }
+  .hero-sub { font-size: 16px; color: var(--muted); max-width: 580px; line-height: 1.8; margin-bottom: 2.5rem; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary { background: var(--accent); color: #fff; padding: 12px 28px; border-radius: 10px; text-decoration: none; font-weight: 500; font-size: 14px; transition: transform 0.15s, opacity 0.15s; }
+  .btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
+  .btn-outline { border: 0.5px solid var(--border); color: var(--text); padding: 12px 28px; border-radius: 10px; text-decoration: none; font-size: 14px; background: var(--card); backdrop-filter: blur(8px); transition: border-color 0.2s, transform 0.15s; }
+  .btn-outline:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+  .hero-stats { display: flex; gap: 3rem; margin-top: 4rem; padding-top: 3rem; border-top: 0.5px solid var(--border); flex-wrap: wrap; }
+  .stat-num { font-family: var(--font-head); font-size: 2rem; font-weight: 800; color: var(--text); }
+  .stat-num span { color: var(--accent); }
+  .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* SECTION HEADERS */
+  .sec-label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 0.6rem; }
+  h2 { font-family: var(--font-head); font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -1px; color: var(--text); margin-bottom: 0.5rem; }
+  .sec-desc { color: var(--muted); font-size: 15px; margin-bottom: 3rem; max-width: 520px; }
+
+  /* EXPERIENCE */
+  .timeline { display: flex; flex-direction: column; gap: 12px; }
+  .exp-item { background: var(--card); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.8rem 2rem; backdrop-filter: blur(10px); transition: border-color 0.25s, transform 0.2s; }
+  .exp-item:hover { border-color: rgba(124,108,250,0.4); transform: translateX(4px); }
+  .exp-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 0.8rem; }
+  .exp-role { font-family: var(--font-head); font-size: 17px; font-weight: 700; color: var(--text); }
+  .exp-org { font-size: 13px; color: var(--accent2); margin-top: 3px; }
+  .exp-date { font-size: 12px; color: var(--muted); background: var(--bg3); padding: 4px 10px; border-radius: 6px; white-space: nowrap; }
+  .exp-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .exp-list li { font-size: 13.5px; color: var(--muted); padding-left: 16px; position: relative; line-height: 1.6; }
+  .exp-list li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 12px; top: 2px; }
+  .exp-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 1rem; }
+  .tag { font-size: 11px; padding: 3px 9px; border-radius: 5px; background: rgba(124,108,250,0.12); color: var(--accent); border: 0.5px solid rgba(124,108,250,0.25); }
+  .tag.teal { background: rgba(62,207,178,0.1); color: var(--accent2); border-color: rgba(62,207,178,0.2); }
+  .tag.amber { background: rgba(245,166,35,0.1); color: var(--accent3); border-color: rgba(245,166,35,0.2); }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .project-card { background: var(--card); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.8rem 2rem; backdrop-filter: blur(10px); transition: border-color 0.25s, transform 0.2s; display: flex; flex-direction: column; }
+  .project-card:hover { border-color: rgba(62,207,178,0.45); transform: translateY(-4px); }
+  .project-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+  .project-title { font-family: var(--font-head); font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 0.6rem; }
+  .project-desc { font-size: 13.5px; color: var(--muted); line-height: 1.65; flex: 1; }
+  .project-metrics { display: flex; gap: 12px; margin-top: 1rem; flex-wrap: wrap; }
+  .metric { font-size: 12px; padding: 4px 10px; border-radius: 6px; background: rgba(62,207,178,0.1); color: var(--accent2); border: 0.5px solid rgba(62,207,178,0.2); font-weight: 500; }
+
+  /* SKILLS */
+  .skills-categories { display: flex; flex-direction: column; gap: 20px; }
+  .skill-group { background: var(--card); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.4rem 1.8rem; backdrop-filter: blur(8px); }
+  .skill-group-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent3); font-weight: 600; margin-bottom: 10px; }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { font-size: 12.5px; padding: 5px 12px; border-radius: 7px; background: var(--bg3); color: var(--text); border: 0.5px solid var(--border); transition: border-color 0.2s; }
+  .pill:hover { border-color: var(--accent); }
+
+  /* PUBLICATION */
+  .pub-card { background: linear-gradient(135deg, rgba(124,108,250,0.12), rgba(62,207,178,0.08)); border: 0.5px solid rgba(124,108,250,0.3); border-radius: var(--radius); padding: 2rem 2.2rem; display: flex; gap: 2rem; align-items: flex-start; flex-wrap: wrap; }
+  .pub-icon { font-size: 3rem; }
+  .pub-title { font-family: var(--font-head); font-size: 18px; font-weight: 700; color: var(--text); line-height: 1.4; margin-bottom: 0.5rem; }
+  .pub-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  /* EDUCATION */
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .edu-card { background: var(--card); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.5rem 1.8rem; backdrop-filter: blur(8px); transition: border-color 0.2s; }
+  .edu-card:hover { border-color: rgba(62,207,178,0.4); }
+  .edu-degree { font-family: var(--font-head); font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .edu-school { font-size: 13px; color: var(--accent2); }
+  .edu-year { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .edu-gpa { font-size: 12px; color: var(--accent3); margin-top: 4px; font-weight: 500; }
+
+  /* CONTACT */
+  #contact { text-align: center; }
+  .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 2.5rem; }
+  .contact-link { display: flex; align-items: center; gap: 10px; background: var(--card); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 14px 24px; text-decoration: none; color: var(--text); font-size: 14px; backdrop-filter: blur(8px); transition: border-color 0.2s, transform 0.2s; }
+  .contact-link:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .contact-link .icon { font-size: 20px; }
+
+  footer { border-top: 0.5px solid var(--border); text-align: center; padding: 2rem; font-size: 12px; color: var(--muted); position: relative; z-index: 1; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { animation: fadeUp 0.65s ease both; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.22s; }
+  .delay-3 { animation-delay: 0.36s; }
+  .delay-4 { animation-delay: 0.5s; }
+
+  @media (max-width: 700px) {
+    nav { padding: 0 1.2rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.4rem; }
+    .edu-grid, .projects-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.8rem; }
+    h1 { letter-spacing: -1px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<nav>
+  <a href="#hero" class="nav-logo">SP<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#education">Education</a></li>
+  </ul>
+  <a href="mailto:papanisrihith@gmail.com" class="nav-cta">Hire me</a>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-eyebrow fade-in">Open to full-time opportunities · Austin, TX</div>
+    <h1 class="fade-in delay-1">Srihith<br/><span class="accent">Papani</span><span class="accent2">.</span></h1>
+    <p class="hero-sub fade-in delay-2">
+      CS Graduate · AI Researcher · Data Analyst.<br/>
+      I build biometric AI security systems, accessible digital content, and data pipelines — with Python, PyTorch, TensorFlow, and a 4.0 GPA.
+    </p>
+    <div class="hero-btns fade-in delay-3">
+      <a href="mailto:papanisrihith@gmail.com" class="btn-primary">Get in touch</a>
+      <a href="https://github.com/srihithpapani" target="_blank" class="btn-outline">GitHub →</a>
+      <a href="https://www.linkedin.com/in/srihith-papani" target="_blank" class="btn-outline">LinkedIn →</a>
+      <a href="https://srihithpapani.github.io/srihithportfolio-new/" target="_blank" class="btn-outline">Portfolio →</a>
+    </div>
+    <div class="hero-stats fade-in delay-4">
+      <div class="stat-item">
+        <div class="stat-num">4.0<span>/4.0</span></div>
+        <div class="stat-lbl">Master's GPA</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">25<span>%</span></div>
+        <div class="stat-lbl">Attack surface reduced</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">95<span>%</span></div>
+        <div class="stat-lbl">Gesture detection accuracy</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">90<span>%</span></div>
+        <div class="stat-lbl">Object detection accuracy</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1K<span>+</span></div>
+        <div class="stat-lbl">Campus users impacted</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sec-label">Work history</div>
+    <h2>Experience</h2>
+    <p class="sec-desc">AI security research, digital accessibility, and large-scale data analysis across academia and industry.</p>
+    <div class="timeline">
+
+      <div class="exp-item">
+        <div class="exp-top">
+          <div>
+            <div class="exp-role">AI Research Assistant</div>
+            <div class="exp-org">University of Illinois Springfield · Springfield, IL</div>
+          </div>
+          <div class="exp-date">Feb 2026 – Present</div>
+        </div>
+        <ul class="exp-list">
+          <li>Developed adaptive biometric authentication frameworks, reducing attack surface by 25% and improving adversarial resilience by 30%</li>
+          <li>Fine-tuned TimeGAN models to generate realistic behavioral data for keyboard-to-mouse transitions, boosting auth accuracy by 20%</li>
+          <li>Captured complex temporal dependencies in behavioral data streams, enhancing anomaly detection accuracy by 25%</li>
+          <li>Applied RNNs and Transformers to detect and model complex human behavioral patterns across real-world deployment environments</li>
+          <li>Built and validated scalable biometric models using Python, PyTorch, and TensorFlow</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">TensorFlow</span>
+          <span class="tag">TimeGAN</span><span class="tag">RNN</span><span class="tag">Transformers</span><span class="tag">Biometrics</span>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-top">
+          <div>
+            <div class="exp-role">Front End Accessibility Developer (DART Staff)</div>
+            <div class="exp-org">University of Illinois Springfield · Springfield, IL</div>
+          </div>
+          <div class="exp-date">Jul 2025 – Dec 2025</div>
+        </div>
+        <ul class="exp-list">
+          <li>Remediated 25+ PDFs weekly, improving accessibility compliance by 40% across institutional departments</li>
+          <li>Conducted QA reviews on 100+ institutional documents ensuring WCAG 2.2 AA and Section 508 compliance</li>
+          <li>Streamlined team workflows across 5+ concurrent projects, improving turnaround time by 30%</li>
+          <li>Delivered technical support for 50+ PDFs, enhancing digital accessibility for 1,000+ campus-wide users</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="tag teal">WCAG 2.2 AA</span><span class="tag teal">Section 508</span>
+          <span class="tag teal">PDF Remediation</span><span class="tag teal">Screen Readers</span><span class="tag teal">QA</span>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-top">
+          <div>
+            <div class="exp-role">Data Analyst Intern</div>
+            <div class="exp-org">Kejriwal Geotech Pvt Ltd · Surat, India</div>
+          </div>
+          <div class="exp-date">Jan 2023 – Aug 2024</div>
+        </div>
+        <ul class="exp-list">
+          <li>Collected, cleaned, and analyzed IoT sensor data from 50+ devices, significantly improving reporting accuracy</li>
+          <li>Automated recurring reports via Python pipelines, reducing manual workload and minimizing errors</li>
+          <li>Built interactive dashboards with real-time visualizations for leadership to track KPIs and project progress</li>
+          <li>Designed and implemented advanced analytics solutions that streamlined cross-functional workflows</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="tag amber">Python</span><span class="tag amber">SQL</span>
+          <span class="tag amber">EDA</span><span class="tag amber">IoT Data</span>
+          <span class="tag amber">Dashboards</span><span class="tag amber">Data Pipelines</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-label">What I've built</div>
+    <h2>Projects</h2>
+    <p class="sec-desc">End-to-end applications combining computer vision, ML, and real-world usability.</p>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-icon">👁️</div>
+        <div class="project-title">Object Detection App</div>
+        <div class="project-desc">
+          Real-time object detection app for visually impaired users built with Flutter, TensorFlow Lite, and Firebase. Features audio feedback, voice commands, and contextual alerts to significantly enhance navigation, safety, and daily independence.
+        </div>
+        <div class="project-metrics">
+          <span class="metric">90% accuracy</span>
+          <span class="metric">Real-time inference</span>
+          <span class="metric">Audio feedback</span>
+        </div>
+        <div class="exp-tags" style="margin-top:1rem;">
+          <span class="tag teal">Flutter</span><span class="tag teal">TensorFlow Lite</span>
+          <span class="tag teal">Firebase</span><span class="tag teal">Computer Vision</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🖐️</div>
+        <div class="project-title">Presentation Control System</div>
+        <div class="project-desc">
+          Hands-free presentation control using real-time hand gesture recognition. Built with Python, OpenCV, MediaPipe, and PyTorch. Supports intuitive gesture commands to navigate slides, reducing physical effort by 40% and enabling seamless, interactive presentations.
+        </div>
+        <div class="project-metrics">
+          <span class="metric">95% detection accuracy</span>
+          <span class="metric">40% less effort</span>
+          <span class="metric">Real-time</span>
+        </div>
+        <div class="exp-tags" style="margin-top:1rem;">
+          <span class="tag">Python</span><span class="tag">OpenCV</span>
+          <span class="tag">MediaPipe</span><span class="tag">PyTorch</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-label">Technical expertise</div>
+    <h2>Skills</h2>
+    <p class="sec-desc">Full-stack AI/ML engineering, data analytics, cloud infrastructure, and accessibility.</p>
+    <div class="skills-categories">
+
+      <div class="skill-group">
+        <div class="skill-group-label">Deep Learning & Vision</div>
+        <div class="skill-pills">
+          <span class="pill">PyTorch</span><span class="pill">TensorFlow</span><span class="pill">Keras</span>
+          <span class="pill">CNNs</span><span class="pill">RNNs</span><span class="pill">GANs</span>
+          <span class="pill">Computer Vision</span><span class="pill">CLIP</span><span class="pill">BLIP</span><span class="pill">OpenCV</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-label">AI / ML & GenAI</div>
+        <div class="skill-pills">
+          <span class="pill">LLMs (GPT, Gemini, Claude, BERT)</span><span class="pill">Transformers</span>
+          <span class="pill">HuggingFace</span><span class="pill">LangChain</span><span class="pill">RAG</span>
+          <span class="pill">Fine-tuning</span><span class="pill">OpenAI API</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-label">Languages & Frameworks</div>
+        <div class="skill-pills">
+          <span class="pill">Python</span><span class="pill">JavaScript</span><span class="pill">TypeScript</span>
+          <span class="pill">Go</span><span class="pill">Java</span><span class="pill">C / C++</span>
+          <span class="pill">Swift</span><span class="pill">Node.js</span><span class="pill">FastAPI</span><span class="pill">React Native</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-label">Data & MLOps</div>
+        <div class="skill-pills">
+          <span class="pill">Pandas</span><span class="pill">NumPy</span><span class="pill">Scikit-learn</span>
+          <span class="pill">SQL</span><span class="pill">PostgreSQL</span><span class="pill">R</span>
+          <span class="pill">ETL</span><span class="pill">Databricks</span><span class="pill">AWS SageMaker</span>
+          <span class="pill">Amazon Bedrock</span><span class="pill">CI/CD</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-label">Cloud, DevOps & Tools</div>
+        <div class="skill-pills">
+          <span class="pill">AWS (S3, EC2, Lambda)</span><span class="pill">GCP</span><span class="pill">Azure</span>
+          <span class="pill">Docker</span><span class="pill">Linux</span><span class="pill">Snowflake</span>
+          <span class="pill">Apache Spark</span><span class="pill">GitHub</span><span class="pill">REST APIs</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-label">Accessibility</div>
+        <div class="skill-pills">
+          <span class="pill">WCAG 2.2 AA</span><span class="pill">Section 508</span>
+          <span class="pill">PDF Remediation</span><span class="pill">Screen Readers</span><span class="pill">Inclusive Design</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RESEARCH / PUBLICATION -->
+  <section id="research">
+    <div class="sec-label">Research</div>
+    <h2>Publication</h2>
+    <p class="sec-desc">Peer-reviewed work at the intersection of machine learning and assistive technology.</p>
+    <div class="pub-card">
+      <div class="pub-icon">📑</div>
+      <div>
+        <div class="pub-title">Object Detection for Visually Impaired Using Machine Learning and Flutter</div>
+        <div class="pub-desc" style="margin-top:0.5rem;">
+          Published research combining computer vision object detection with a Flutter mobile app to assist visually impaired users in real-time navigation — directly bridging AI capabilities with assistive technology for everyday independence.
+        </div>
+        <div class="exp-tags" style="margin-top:1rem;">
+          <span class="tag">Machine Learning</span><span class="tag">Computer Vision</span>
+          <span class="tag teal">Flutter</span><span class="tag teal">Assistive Technology</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="sec-label">Academic background</div>
+    <h2>Education</h2>
+    <p class="sec-desc">Computer science from undergraduate through graduate level, with a perfect 4.0 GPA.</p>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-degree">M.S. Computer Science</div>
+        <div class="edu-school">University of Illinois Springfield</div>
+        <div class="edu-year">Aug 2024 – Dec 2025</div>
+        <div class="edu-gpa">GPA: 4.00 / 4.00</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">B.Tech Computer Science</div>
+        <div class="edu-school">Anurag University, Hyderabad</div>
+        <div class="edu-year">Graduated Mar 2023</div>
+        <div class="edu-gpa">CGPA: 7.28 / 10</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="sec-label">Let's connect</div>
+    <h2>Get in touch</h2>
+    <p class="sec-desc" style="margin: 0.5rem auto 0; text-align:center; max-width:460px;">
+      Open to full-time roles in Data Analysis, AI/ML Engineering, and Digital Accessibility. Based in Austin, TX.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:papanisrihith@gmail.com" class="contact-link"><span class="icon">✉️</span> papanisrihith@gmail.com</a>
+      <a href="tel:+12177617246" class="contact-link"><span class="icon">📞</span> (217) 761-7246</a>
+      <a href="https://www.linkedin.com/in/srihith-papani" target="_blank" class="contact-link"><span class="icon">💼</span> LinkedIn</a>
+      <a href="https://github.com/srihithpapani" target="_blank" class="contact-link"><span class="icon">🐙</span> GitHub</a>
+      <a href="https://srihithpapani.github.io/srihithportfolio-new/" target="_blank" class="contact-link"><span class="icon">🌐</span> Portfolio</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Srihith Papani · Austin, TX · Built with care
+</footer>
+
+</body>
+</html>
