@@ -56,7 +56,6 @@
   main { position: relative; z-index: 1; }
   section { padding: 6rem 3rem; max-width: 1060px; margin: 0 auto; }
 
-  /* HERO */
   #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 100px; }
   .hero-eyebrow { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent2); font-weight: 500; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 10px; }
   .hero-eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--accent2); }
@@ -75,12 +74,10 @@
   .stat-num span { color: var(--accent); }
   .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-  /* SECTION HEADERS */
   .sec-label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 0.6rem; }
   h2 { font-family: var(--font-head); font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -1px; color: var(--text); margin-bottom: 0.5rem; }
   .sec-desc { color: var(--muted); font-size: 15px; margin-bottom: 3rem; max-width: 520px; }
 
-  /* EXPERIENCE */
   .timeline { display: flex; flex-direction: column; gap: 12px; }
   .exp-item { background: var(--card); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.8rem 2rem; backdrop-filter: blur(10px); transition: border-color 0.25s, transform 0.2s; }
   .exp-item:hover { border-color: rgba(124,108,250,0.4); transform: translateX(4px); }
@@ -96,7 +93,6 @@
   .tag.teal { background: rgba(62,207,178,0.1); color: var(--accent2); border-color: rgba(62,207,178,0.2); }
   .tag.amber { background: rgba(245,166,35,0.1); color: var(--accent3); border-color: rgba(245,166,35,0.2); }
 
-  /* PROJECTS */
   .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .project-card { background: var(--card); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.8rem 2rem; backdrop-filter: blur(10px); transition: border-color 0.25s, transform 0.2s; display: flex; flex-direction: column; }
   .project-card:hover { border-color: rgba(62,207,178,0.45); transform: translateY(-4px); }
@@ -106,7 +102,6 @@
   .project-metrics { display: flex; gap: 12px; margin-top: 1rem; flex-wrap: wrap; }
   .metric { font-size: 12px; padding: 4px 10px; border-radius: 6px; background: rgba(62,207,178,0.1); color: var(--accent2); border: 0.5px solid rgba(62,207,178,0.2); font-weight: 500; }
 
-  /* SKILLS */
   .skills-categories { display: flex; flex-direction: column; gap: 20px; }
   .skill-group { background: var(--card); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.4rem 1.8rem; backdrop-filter: blur(8px); }
   .skill-group-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent3); font-weight: 600; margin-bottom: 10px; }
@@ -114,13 +109,11 @@
   .pill { font-size: 12.5px; padding: 5px 12px; border-radius: 7px; background: var(--bg3); color: var(--text); border: 0.5px solid var(--border); transition: border-color 0.2s; }
   .pill:hover { border-color: var(--accent); }
 
-  /* PUBLICATION */
   .pub-card { background: linear-gradient(135deg, rgba(124,108,250,0.12), rgba(62,207,178,0.08)); border: 0.5px solid rgba(124,108,250,0.3); border-radius: var(--radius); padding: 2rem 2.2rem; display: flex; gap: 2rem; align-items: flex-start; flex-wrap: wrap; }
   .pub-icon { font-size: 3rem; }
   .pub-title { font-family: var(--font-head); font-size: 18px; font-weight: 700; color: var(--text); line-height: 1.4; margin-bottom: 0.5rem; }
   .pub-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
 
-  /* EDUCATION */
   .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .edu-card { background: var(--card); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.5rem 1.8rem; backdrop-filter: blur(8px); transition: border-color 0.2s; }
   .edu-card:hover { border-color: rgba(62,207,178,0.4); }
@@ -129,7 +122,6 @@
   .edu-year { font-size: 12px; color: var(--muted); margin-top: 6px; }
   .edu-gpa { font-size: 12px; color: var(--accent3); margin-top: 4px; font-weight: 500; }
 
-  /* CONTACT */
   #contact { text-align: center; }
   .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 2.5rem; }
   .contact-link { display: flex; align-items: center; gap: 10px; background: var(--card); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 14px 24px; text-decoration: none; color: var(--text); font-size: 14px; backdrop-filter: blur(8px); transition: border-color 0.2s, transform 0.2s; }
@@ -175,7 +167,6 @@
 
 <main>
 
-  <!-- HERO -->
   <section id="hero">
     <div class="hero-eyebrow fade-in">Open to full-time opportunities · Austin, TX</div>
     <h1 class="fade-in delay-1">Srihith<br/><span class="accent">Papani</span><span class="accent2">.</span></h1>
@@ -213,7 +204,6 @@
     </div>
   </section>
 
-  <!-- EXPERIENCE -->
   <section id="experience">
     <div class="sec-label">Work history</div>
     <h2>Experience</h2>
@@ -264,28 +254,34 @@
       <div class="exp-item">
         <div class="exp-top">
           <div>
-            <div class="exp-role">Data Analyst Intern</div>
-            <div class="exp-org">Kejriwal Geotech Pvt Ltd · Surat, India</div>
+            <div class="exp-role">Artificial Intelligence Intern</div>
+            <div class="exp-org">Kejriwal Industries Ltd. · Surat, India</div>
           </div>
           <div class="exp-date">Jan 2023 – Aug 2024</div>
         </div>
         <ul class="exp-list">
-          <li>Collected, cleaned, and analyzed IoT sensor data from 50+ devices, significantly improving reporting accuracy</li>
-          <li>Automated recurring reports via Python pipelines, reducing manual workload and minimizing errors</li>
-          <li>Built interactive dashboards with real-time visualizations for leadership to track KPIs and project progress</li>
-          <li>Designed and implemented advanced analytics solutions that streamlined cross-functional workflows</li>
+          <li>Developed Python-based data pipelines to process IoT sensor data from industrial machinery, automating collection, validation, and storage workflows.</li>
+          <li>Applied regression and anomaly detection models to time-series sensor data, enabling predictive insights for proactive maintenance decisions.</li>
+          <li>Built ETL processes to clean, transform, and structure raw IoT data, ensuring quality and consistency across downstream reporting dashboards.</li>
+          <li>Conducted EDA on industrial datasets to surface patterns, anomalies, and correlations using pandas and NumPy.</li>
+          <li>Designed and evaluated ML models with scikit-learn, tuning hyperparameters and validating against holdout datasets to ensure production readiness.</li>
+          <li>Created data visualizations using Matplotlib and Seaborn to communicate analytical findings to engineering and operations stakeholders.</li>
+          <li>Automated repetitive data processing tasks via Python scripts, reducing manual effort and improving overall team productivity.</li>
+          <li>Validated model performance using RMSE, F1-score, and precision-recall metrics, ensuring reliability of AI outputs in operational environments.</li>
+          <li>Documented data workflows, feature engineering decisions, and model architectures to support reproducibility and team knowledge transfer.</li>
+          <li>Contributed to end-to-end AI/ML projects within an industrial IoT context, spanning data ingestion, model development, and business intelligence reporting.</li>
         </ul>
         <div class="exp-tags">
           <span class="tag amber">Python</span><span class="tag amber">SQL</span>
-          <span class="tag amber">EDA</span><span class="tag amber">IoT Data</span>
-          <span class="tag amber">Dashboards</span><span class="tag amber">Data Pipelines</span>
+          <span class="tag amber">scikit-learn</span><span class="tag amber">IoT Data</span>
+          <span class="tag amber">ETL</span><span class="tag amber">EDA</span>
+          <span class="tag amber">Matplotlib</span><span class="tag amber">Seaborn</span>
         </div>
       </div>
 
     </div>
   </section>
 
-  <!-- PROJECTS -->
   <section id="projects">
     <div class="sec-label">What I've built</div>
     <h2>Projects</h2>
@@ -329,7 +325,6 @@
     </div>
   </section>
 
-  <!-- SKILLS -->
   <section id="skills">
     <div class="sec-label">Technical expertise</div>
     <h2>Skills</h2>
@@ -393,7 +388,6 @@
     </div>
   </section>
 
-  <!-- RESEARCH / PUBLICATION -->
   <section id="research">
     <div class="sec-label">Research</div>
     <h2>Publication</h2>
@@ -413,7 +407,6 @@
     </div>
   </section>
 
-  <!-- EDUCATION -->
   <section id="education">
     <div class="sec-label">Academic background</div>
     <h2>Education</h2>
@@ -434,7 +427,6 @@
     </div>
   </section>
 
-  <!-- CONTACT -->
   <section id="contact">
     <div class="sec-label">Let's connect</div>
     <h2>Get in touch</h2>
